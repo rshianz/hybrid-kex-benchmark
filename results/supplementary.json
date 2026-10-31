@@ -1,0 +1,279 @@
+{
+ "env": {
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "cores": 12,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cryptography": "50.0.2",
+  "liboqs": "0.14.0",
+  "liboqs_python": "0.16.0.2"
+ },
+ "rows": [
+  {
+   "scheme": "X25519",
+   "type": "classical",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 34.108066666666666,
+    "median": 30.614,
+    "p95": 52.925,
+    "std": 11.968193716495215
+   },
+   "server_respond_us": {
+    "mean": 64.45791133333333,
+    "median": 58.648,
+    "p95": 95.767,
+    "std": 14.783500335198186
+   },
+   "client_finish_us": {
+    "mean": 30.901784,
+    "median": 28.233,
+    "p95": 48.815,
+    "std": 8.234186679448715
+   },
+   "total_cpu_us": {
+    "mean": 129.467762,
+    "median": 118.015,
+    "p95": 180.612,
+    "std": 24.722590593895212
+   },
+   "total_median_per_round": [
+    117.346,
+    122.2875,
+    117.17949999999999
+   ],
+   "client_msg_bytes": 32,
+   "server_msg_bytes": 32,
+   "total_msg_bytes": 64,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "ML-KEM-512",
+   "type": "pq",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 14.688616666666666,
+    "median": 14.038499999999999,
+    "p95": 15.677,
+    "std": 4.475668261506382
+   },
+   "server_respond_us": {
+    "mean": 17.09814666666667,
+    "median": 16.427,
+    "p95": 17.803,
+    "std": 3.8806609680769015
+   },
+   "client_finish_us": {
+    "mean": 12.970398666666666,
+    "median": 12.498,
+    "p95": 13.186,
+    "std": 2.9612071990543916
+   },
+   "total_cpu_us": {
+    "mean": 44.757162,
+    "median": 42.953,
+    "p95": 50.222,
+    "std": 8.24797918852992
+   },
+   "total_median_per_round": [
+    43.0085,
+    43.0225,
+    42.8005
+   ],
+   "client_msg_bytes": 800,
+   "server_msg_bytes": 768,
+   "total_msg_bytes": 1568,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "type": "pq",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 19.056452666666665,
+    "median": 18.296,
+    "p95": 19.133,
+    "std": 7.652061265464765
+   },
+   "server_respond_us": {
+    "mean": 21.626203333333333,
+    "median": 20.5365,
+    "p95": 23.696,
+    "std": 6.834734824457753
+   },
+   "client_finish_us": {
+    "mean": 18.049916666666668,
+    "median": 17.406,
+    "p95": 18.253,
+    "std": 4.149708522180269
+   },
+   "total_cpu_us": {
+    "mean": 58.73257266666667,
+    "median": 56.2335,
+    "p95": 70.464,
+    "std": 13.59926198902179
+   },
+   "total_median_per_round": [
+    56.248,
+    56.1775,
+    56.2765
+   ],
+   "client_msg_bytes": 1184,
+   "server_msg_bytes": 1088,
+   "total_msg_bytes": 2272,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "ML-KEM-1024",
+   "type": "pq",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 23.692232,
+    "median": 22.3505,
+    "p95": 25.449,
+    "std": 9.177812326666379
+   },
+   "server_respond_us": {
+    "mean": 26.602480666666665,
+    "median": 25.201,
+    "p95": 28.731,
+    "std": 8.05698226552346
+   },
+   "client_finish_us": {
+    "mean": 23.817262666666668,
+    "median": 22.531,
+    "p95": 25.74,
+    "std": 7.217774885956167
+   },
+   "total_cpu_us": {
+    "mean": 74.11197533333333,
+    "median": 70.0925,
+    "p95": 100.298,
+    "std": 16.372257566955295
+   },
+   "total_median_per_round": [
+    70.0905,
+    70.072,
+    70.104
+   ],
+   "client_msg_bytes": 1568,
+   "server_msg_bytes": 1568,
+   "total_msg_bytes": 3136,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "X25519+ML-KEM-512",
+   "type": "hybrid",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 52.944984,
+    "median": 51.2495,
+    "p95": 55.46,
+    "std": 10.829807701635827
+   },
+   "server_respond_us": {
+    "mean": 85.813958,
+    "median": 83.45349999999999,
+    "p95": 97.522,
+    "std": 13.033766635534386
+   },
+   "client_finish_us": {
+    "mean": 48.409976666666665,
+    "median": 46.607,
+    "p95": 50.874,
+    "std": 11.998699792399268
+   },
+   "total_cpu_us": {
+    "mean": 187.16891866666666,
+    "median": 181.406,
+    "p95": 217.111,
+    "std": 23.608777134504834
+   },
+   "total_median_per_round": [
+    181.2595,
+    181.317,
+    181.6285
+   ],
+   "client_msg_bytes": 832,
+   "server_msg_bytes": 800,
+   "total_msg_bytes": 1632,
+   "raw_secret_bytes": 64
+  },
+  {
+   "scheme": "X25519+ML-KEM-768",
+   "type": "hybrid",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 58.327392,
+    "median": 56.178,
+    "p95": 60.993,
+    "std": 11.091711207789476
+   },
+   "server_respond_us": {
+    "mean": 91.54814666666667,
+    "median": 88.2865,
+    "p95": 107.591,
+    "std": 18.4833942502585
+   },
+   "client_finish_us": {
+    "mean": 53.64889,
+    "median": 51.786,
+    "p95": 56.474,
+    "std": 10.682934128376592
+   },
+   "total_cpu_us": {
+    "mean": 203.52442866666667,
+    "median": 196.3925,
+    "p95": 233.543,
+    "std": 29.040239704444215
+   },
+   "total_median_per_round": [
+    196.1985,
+    196.34449999999998,
+    196.59750000000003
+   ],
+   "client_msg_bytes": 1216,
+   "server_msg_bytes": 1120,
+   "total_msg_bytes": 2336,
+   "raw_secret_bytes": 64
+  },
+  {
+   "scheme": "X25519+ML-KEM-1024",
+   "type": "hybrid",
+   "n_samples": 1500,
+   "client_keygen_us": {
+    "mean": 62.158146,
+    "median": 60.067,
+    "p95": 66.775,
+    "std": 14.886083446920617
+   },
+   "server_respond_us": {
+    "mean": 95.92922333333334,
+    "median": 92.8195,
+    "p95": 111.645,
+    "std": 15.922225026550851
+   },
+   "client_finish_us": {
+    "mean": 59.192608,
+    "median": 56.964,
+    "p95": 72.036,
+    "std": 12.621674294680666
+   },
+   "total_cpu_us": {
+    "mean": 217.27997733333333,
+    "median": 210.067,
+    "p95": 248.066,
+    "std": 28.10539303644088
+   },
+   "total_median_per_round": [
+    210.10700000000003,
+    210.239,
+    209.6845
+   ],
+   "client_msg_bytes": 1600,
+   "server_msg_bytes": 1600,
+   "total_msg_bytes": 3200,
+   "raw_secret_bytes": 64
+  }
+ ]
+}

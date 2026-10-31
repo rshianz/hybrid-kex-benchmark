@@ -15,7 +15,7 @@ exchange
 import argparse, csv, gc, json, os, platform, statistics as st, time 
 import oqs 
 import cryptography
-from kex_schemes import X25519, MLKEM, main_schemes, derive_key 
+from kex_schemes import X25519, MLKEM, Hybrid, main_schemes, derive_key 
 
 PHASES = ("client_keygen" , "server_respond", "client_finish" )
 
@@ -137,4 +137,13 @@ if __name__ == "__main__":
     print("= main expriment: ml-kem parameter sets = ") 
     rows = run(main_schemes(), a.n, a.rounds) 
     write_outputs(rows, a.out, "main")
+    print("= supplementary: ML-KEM parameter sets =") 
+    sup = [X25519(), MLKEM("ML-KEM-512"), MLKEM("ML-KEM-768"), MLKEM("ML-KEM-1024"), 
+           Hybrid("ML-KEM-512"), Hybrid("ML-KEM-768"), Hybrid("ML-KEM-1024")]
     
+    write_outputs(run(sup, max(a.n // 2, 200), max(a.rounds - 2, 3)), a.out, "supplementary")
+    print("HKDF-SHA256 median cost: ", round(kdf_cost() , 1))
+    
+    for r in rows: 
+        print(f'{r["scheme"]:22s} total median {r["total_cpu_us"]["median"]:8.1f} us     '     
+              f'msgs {r["client_msg_bytes"]}+{r["server_msg_bytes"]}={r"total_msg_bytes"} B') 
