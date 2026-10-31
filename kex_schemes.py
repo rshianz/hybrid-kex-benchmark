@@ -102,7 +102,7 @@ class Hybrid:
     def client_finish(self, state, server_msg): 
         s_pq, s_cl = state 
         ss_pq = self.pq.client_finish(s_pq, server_msg[:self.CT])
-        ss_cl = self.cl.client_finish(s_cl, server_msg=[self.CT:]) 
+        ss_cl = self.cl.client_finish(s_cl, server_msg[self.CT:])
         return ss_pq + ss_cl 
 
 

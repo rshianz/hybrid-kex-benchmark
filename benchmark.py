@@ -5,7 +5,7 @@ Experiment 1: algo run time + key_exchange message size
 
 for each sheme and each round we run N full exchange, every phase
 (client keygen / server resp / client finish) is timed separately with
-time.pref_counter_ns(). rounds are interleaved (abcabcabc ... ) so slow drift 
+time.perf_counter_ns(). rounds are interleaved (abcabcabc ... ) so slow drift 
 of the machine hits all shemes alike. a correctness check is done on every single 
 exchange 
 
@@ -21,20 +21,20 @@ PHASES = ("client_keygen" , "server_respond", "client_finish" )
 
 def one_round(scheme, n , warmup=200): 
     for _ in range(warmup): 
-        s, cm = scheme.client_keyget() 
+        s, cm = scheme.client_keygen() 
         sm, k1 = scheme.server_respond(cm) 
         assert scheme.client_finish(s, sm) == k1 
     t = {p: [] for p in PHASES}
     sizes =None 
     gc.disable() 
     for _ in range(n): 
-        a = time.pref_counter_ns() 
+        a = time.perf_counter_ns() 
         state, cm = scheme.client_keygen() 
-        b = time.pref_counter_ns() 
+        b = time.perf_counter_ns() 
         sm, k_srv = scheme.server_respond(cm) 
-        c = time.pref_counter_ns() 
+        c = time.perf_counter_ns() 
         k_cli = scheme.client_finish(state, sm) 
-        d = time.pref_counter_ns()
+        d = time.perf_counter_ns()
         assert k_cli == k_srv, "shared secrets differ!" 
         t["client_keygen"].append((b - a) / 1e3)    # microseconds
         t["server_respond"].append((c - b) / 1e3)
@@ -47,8 +47,8 @@ def kdf_cost(n=2000):
     ss, cm, sm = os.urandom(64), os.urandom(1216) , os.urandom(1120) 
     ts = [] 
     for _ in range(n): 
-        a = time.pref_counter_ns(); derive_key(ss, cm, sm) 
-        ts.append((time.pref_counter_ns() - a) / 1e3) 
+        a = time.perf_counter_ns(); derive_key(ss, cm, sm) 
+        ts.append((time.perf_counter_ns() - a) / 1e3) 
     return st.median(ts)
 
 def pct(xs, p): 

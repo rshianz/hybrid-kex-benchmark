@@ -46,13 +46,13 @@ def server_proc(idx, port, ready):
                 send(conn, sm) 
                 key = derive_key(secret, cm , sm) 
                 tag = recv(conn) 
-                ok = hmac.compare_digest(tag, hmac.new(key, cm + sm , hashlib.sha256).digset()) 
+                ok = hmac.compare_digest(tag, hmac.new(key, cm + sm , hashlib.sha256).digest()) 
                 send(conn, b"\x01" if ok else b"\x00")
             except ConnectionError: 
                 pass 
 
 def client_once(scheme, port): 
-    t0 = time.pref_counter_ns() 
+    t0 = time.perf_counter_ns() 
     s = socket.create_connection((HOST, port)) 
     s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1) 
 
@@ -61,10 +61,10 @@ def client_once(scheme, port):
         send(s, cm) 
         sm = recv(s) 
         key = derive_key(scheme.client_finish(state, sm), cm, sm)
-        send(s, hmac.new(key, cm + sm , hashlib.sha256).digset())
+        send(s, hmac.new(key, cm + sm , hashlib.sha256).digest())
         ok = recv(s) 
     assert ok == b'\x01', "server reject key confirmation" 
-    return (time.pref_counter_ns() - t0) / 1e3, len(cm) , len(sm) 
+    return (time.perf_counter_ns() - t0) / 1e3, len(cm) , len(sm) 
 
 
 

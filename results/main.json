@@ -1,0 +1,133 @@
+{
+ "env": {
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "cores": 12,
+  "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cryptography": "50.0.2",
+  "liboqs": "0.14.0",
+  "liboqs_python": "0.16.0.2"
+ },
+ "rows": [
+  {
+   "scheme": "X25519",
+   "type": "classical",
+   "n_samples": 5000,
+   "client_keygen_us": {
+    "mean": 33.4162186,
+    "median": 31.369,
+    "p95": 48.964,
+    "std": 7.6980923597222475
+   },
+   "server_respond_us": {
+    "mean": 63.3201372,
+    "median": 60.1815,
+    "p95": 83.547,
+    "std": 11.51895180705155
+   },
+   "client_finish_us": {
+    "mean": 30.3095384,
+    "median": 28.825,
+    "p95": 42.135,
+    "std": 8.193525133867928
+   },
+   "total_cpu_us": {
+    "mean": 127.0458942,
+    "median": 120.5115,
+    "p95": 163.35399999999998,
+    "std": 19.388902068910618
+   },
+   "total_median_per_round": [
+    120.627,
+    118.0445,
+    120.28999999999999,
+    123.1755,
+    121.19900000000001
+   ],
+   "client_msg_bytes": 32,
+   "server_msg_bytes": 32,
+   "total_msg_bytes": 64,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "ML-KEM-768",
+   "type": "pq",
+   "n_samples": 5000,
+   "client_keygen_us": {
+    "mean": 19.0727132,
+    "median": 18.582,
+    "p95": 20.921,
+    "std": 3.1075586335491336
+   },
+   "server_respond_us": {
+    "mean": 21.2553016,
+    "median": 20.754,
+    "p95": 21.983,
+    "std": 3.3141808285362826
+   },
+   "client_finish_us": {
+    "mean": 18.0004314,
+    "median": 17.612,
+    "p95": 18.342,
+    "std": 3.20673120028699
+   },
+   "total_cpu_us": {
+    "mean": 58.3284462,
+    "median": 57.010999999999996,
+    "p95": 64.36,
+    "std": 6.724896069018878
+   },
+   "total_median_per_round": [
+    56.808499999999995,
+    56.9875,
+    55.068,
+    57.16,
+    57.20100000000001
+   ],
+   "client_msg_bytes": 1184,
+   "server_msg_bytes": 1088,
+   "total_msg_bytes": 2272,
+   "raw_secret_bytes": 32
+  },
+  {
+   "scheme": "X25519+ML-KEM-768",
+   "type": "hybrid",
+   "n_samples": 5000,
+   "client_keygen_us": {
+    "mean": 57.7901304,
+    "median": 55.261,
+    "p95": 80.79,
+    "std": 10.961823146438546
+   },
+   "server_respond_us": {
+    "mean": 91.2067422,
+    "median": 87.55799999999999,
+    "p95": 121.968,
+    "std": 15.954655738352336
+   },
+   "client_finish_us": {
+    "mean": 52.7363534,
+    "median": 50.5385,
+    "p95": 71.569,
+    "std": 9.871678842390915
+   },
+   "total_cpu_us": {
+    "mean": 201.733226,
+    "median": 193.894,
+    "p95": 263.18399999999997,
+    "std": 29.547001200408207
+   },
+   "total_median_per_round": [
+    195.38850000000002,
+    198.23149999999998,
+    187.9335,
+    187.863,
+    185.62400000000002
+   ],
+   "client_msg_bytes": 1216,
+   "server_msg_bytes": 1120,
+   "total_msg_bytes": 2336,
+   "raw_secret_bytes": 64
+  }
+ ]
+}
