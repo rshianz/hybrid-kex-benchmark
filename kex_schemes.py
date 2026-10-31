@@ -106,7 +106,7 @@ class Hybrid:
         return ss_pq + ss_cl 
 
 
-def main_scheme(): 
+def main_schemes(): 
     """ the 3 shemes compared in the main experiment. """
     
     return [X25519(), MLKEM("ML-KEM-768"), Hybrid("ML-KEM-768")]

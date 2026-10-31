@@ -1,0 +1,4 @@
+cryptography>=42
+liboqs-python>=0.14   # Python wrapper; needs the native liboqs library 
+cmake
+ninja
